@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt2SQL AI — Natural Language to Optimized SQL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="border-b border-slate-800 bg-slate-900/80">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <h1 class="text-lg font-semibold text-amber-300">Prompt2SQL AI</h1>
+        <p class="text-xs text-slate-400">English Prompt to Optimized SQL + EXPLAIN Query Analyzer</p>
+      </div>
+      <span id="healthBadge" class="text-xs px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">Loading...</span>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <aside class="lg:col-span-4 space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <h2 class="text-sm font-semibold text-amber-300">Ask in Natural Language</h2>
+        <textarea id="questionInput" rows="3" placeholder="e.g. Show top customers by completed order revenue"
+          class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm">Show top customers by completed order revenue</textarea>
+        <button id="askBtn" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-slate-950 font-semibold text-sm transition">
+          Generate &amp; Optimize SQL
+        </button>
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <button class="preset text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700">Top products by revenue</button>
+          <button class="preset text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700">Order breakdown by status</button>
+          <button class="preset text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700">Recent orders with customer region</button>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Database Schema</h2>
+        <div id="schemaBox" class="space-y-3 text-xs text-slate-300">Loading schema...</div>
+      </div>
+    </aside>
+
+    <section class="lg:col-span-8 space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <h2 class="text-base font-semibold">Optimized SQL &amp; EXPLAIN Plan</h2>
+          <span id="execMeta" class="text-xs text-slate-400">Run a query to see plan &amp; latency</span>
+        </div>
+        <pre id="sqlBox" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-amber-200 overflow-x-auto">-- SQL will appear here</pre>
+        <div id="optNotes" class="space-y-1 text-xs text-emerald-300"></div>
+        <div id="planBox" class="text-xs text-slate-400 font-mono bg-slate-950 border border-slate-800 rounded-xl p-3 hidden"></div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+        <h2 class="text-base font-semibold">Query Results</h2>
+        <div id="resultsTable" class="overflow-x-auto text-xs text-slate-300">No results yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
