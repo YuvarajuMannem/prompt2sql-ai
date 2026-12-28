@@ -32,7 +32,8 @@ def _llm_client() -> tuple[Any, str] | None:
     if not LANGCHAIN_AVAILABLE:
         return None
     if groq_key:
-        return ChatGroq(api_key=groq_key, model="llama-3.3-70b-versatile", temperature=0), "langchain-groq"
+        model = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b").strip()
+        return ChatGroq(api_key=groq_key, model=model, temperature=0), "langchain-groq"
     if openai_key:
         return ChatOpenAI(api_key=openai_key, model="gpt-4o-mini", temperature=0), "langchain-openai"
     return None
